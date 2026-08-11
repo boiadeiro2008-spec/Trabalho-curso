@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece na aba do navegador -->
+    <title>TechStore - Loja Virtual</title>
+    
+    <!-- 
+      Importando o Tailwind CSS via CDN.
+      O Tailwind é um framework CSS que permite estilizar a página usando classes diretamente no HTML.
+      Isso facilita muito o desenvolvimento sem precisar de um arquivo CSS separado.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importando ícones da biblioteca FontAwesome para os botões e carrinho -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Importando a fonte 'Inter' do Google Fonts para dar um visual moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Definindo a fonte padrão para todo o site */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Cor de fundo cinza bem claro */
+        }
+
+        /* Efeito de transição suave ao passar o mouse sobre os produtos */
+        .produto-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .produto-card:hover {
+            transform: translateY(-5px); /* Move o card um pouco para cima */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Aumenta a sombra */
+        }
+
+        /* Estilização para esconder a barra de rolagem no carrinho lateral (opcional) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE e Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- CABEÇALHO (Navbar) -->
+    <!-- sticky top-0: Mantém o menu no topo quando o usuário rola a página -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            
+            <!-- Logo da Loja -->
+            <div class="text-2xl font-bold text-blue-600 flex items-center gap-2">
+                <i class="fa-solid fa-store"></i> <!-- Ícone de loja -->
+                TechStore
+            </div>
+
+            <!-- Menu de Navegação (Escondido em telas muito pequenas, visível em telas médias md:) -->
+            <nav class="hidden md:flex gap-6 font-semibold text-gray-600">
+                <a href="#" class="hover:text-blue-600 transition">Início</a>
+                <a href="#produtos" class="hover:text-blue-600 transition">Produtos</a>
+                <a href="#sobre" class="hover:text-blue-600 transition">Sobre</a>
+                <a href="#contato" class="hover:text-blue-600 transition">Contato</a>
+            </nav>
+
+            <!-- Ícone do Carrinho de Compras -->
+            <!-- Quando clicado, vai abrir a barra lateral do carrinho (função no JavaScript) -->
+            <button onclick="toggleCarrinho()" class="relative text-gray-600 hover:text-blue-600 transition p-2">
+                <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                <!-- Bolinha vermelha com a quantidade de itens no carrinho -->
+                <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                    0
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SEÇÃO DE DESTAQUE (Hero Banner) -->
+    <!-- Uma área grande de boas-vindas com uma chamada para ação -->
+    <section class="bg-blue-600 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Bem-vindo à TechStore</h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90">Os melhores eletrônicos com os melhores preços para o seu projeto!</p>
+            <!-- Botão que leva direto para a seção de produtos -->
+            <a href="#produtos" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition shadow-lg">
+                Ver Ofertas
+            </a>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE PRODUTOS -->
+    <main id="produtos" class="container mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Nossos Produtos</h2>
+        
+        <!-- Grid de produtos:
+             grid-cols-1: 1 coluna em celulares
+             sm:grid-cols-2: 2 colunas em tablets
+             md:grid-cols-3: 3 colunas em notebooks
+             lg:grid-cols-4: 4 colunas em monitores grandes 
+        -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="lista-produtos">
+            
+            <!-- PRODUTO 1 -->
+            <!-- Usamos rounded-xl para bordas arredondadas e shadow-md para sombra -->
+            <div class="produto-card bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                <!-- Imagem do produto atualizada com o link fornecido -->
+                <img src="https://www.bitmag.com.br/wp-content/uploads/2024/03/ASUS-ROG-Zephyrus-G16.jpg" alt="Notebook" class="w-full h-48 object-cover">
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Notebook Gamer Ultra</h3>
+                        <p class="text-sm text-gray-500 mb-3">Processador i7, 16GB RAM, SSD 512GB.</p>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-600 mb-3">R$ 4.500,00</div>
+                        <!-- Botão de adicionar. No clique, chama a função JavaScript 'adicionarAoCarrinho' -->
+                        <button onclick="adicionarAoCarrinho('Notebook Gamer Ultra', 4500.00)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUTO 2 -->
+            <div class="produto-card bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                <!-- Imagem do produto atualizada com o link fornecido -->
+                <img src="https://holatelcel.com/wp-content/uploads/2026/01/1-2-1024x538.png" alt="Smartphone" class="w-full h-48 object-cover">
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Smartphone Pro Max</h3>
+                        <p class="text-sm text-gray-500 mb-3">Câmera 108MP, Bateria de 5000mAh.</p>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-600 mb-3">R$ 2.800,00</div>
+                        <button onclick="adicionarAoCarrinho('Smartphone Pro Max', 2800.00)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUTO 3 -->
+            <div class="produto-card bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                <!-- Imagem do produto atualizada com o link fornecido -->
+                <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-mbi98nydhqpkfe" alt="Fone Bluetooth" class="w-full h-48 object-cover bg-white">
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Fone de Ouvido Bluetooth</h3>
+                        <p class="text-sm text-gray-500 mb-3">Cancelamento de ruído e 20h de bateria.</p>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-600 mb-3">R$ 350,00</div>
+                        <button onclick="adicionarAoCarrinho('Fone de Ouvido Bluetooth', 350.00)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUTO 4 -->
+            <div class="produto-card bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                <!-- Imagem do produto atualizada com o link fornecido -->
+                <img src="https://img.freepik.com/premium-photo/photo-smartwatch-with-health-monitoring_1055425-26757.jpg" alt="Smartwatch" class="w-full h-48 object-cover">
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Relógio Smartwatch V2</h3>
+                        <p class="text-sm text-gray-500 mb-3">Monitoramento cardíaco e resistente à água.</p>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-600 mb-3">R$ 420,00</div>
+                        <button onclick="adicionarAoCarrinho('Relógio Smartwatch V2', 420.00)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PRODUTO 5 -->
+            <div class="produto-card bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                <!-- Imagem do produto atualizada com o link fornecido -->
+                <img src="https://img.terabyteshop.com.br/produto/g/teclado-mecanico-gamer-redragon-kumara-pro-wireless-rgb-switch-brown-abnt2-white-k552rgb-brs-w-pt-brown_163721.jpg" alt="Teclado Mecânico" class="w-full h-48 object-cover bg-white">
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Teclado Mecânico RGB</h3>
+                        <p class="text-sm text-gray-500 mb-3">Switches azuis, ideal para jogos e digitação.</p>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-600 mb-3">R$ 299,90</div>
+                        <button onclick="adicionarAoCarrinho('Teclado Mecânico RGB', 299.90)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUTO 6 -->
+            <div class="produto-card bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 flex flex-col">
+                <!-- Imagem do produto atualizada com o link fornecido -->
+                <img src="https://m.media-amazon.com/images/I/61qN9d08hgL.jpg" alt="Mouse Gamer" class="w-full h-48 object-cover bg-white">
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Mouse Gamer 12000 DPI</h3>
+                        <p class="text-sm text-gray-500 mb-3">Precisão extrema e botões personalizáveis.</p>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-600 mb-3">R$ 150,00</div>
+                        <button onclick="adicionarAoCarrinho('Mouse Gamer 12000 DPI', 150.00)" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- CARRINHO DE COMPRAS (Barra Lateral) -->
+    <!-- Fica escondido fora da tela (translate-x-full) até o usuário clicar no botão do carrinho -->
+    <div id="carrinho-lateral" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
+        
+        <!-- Cabeçalho do carrinho -->
+        <div class="p-5 border-b flex justify-between items-center bg-gray-50">
+            <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping"></i> Seu Carrinho
+            </h2>
+            <!-- Botão para fechar o carrinho -->
+            <button onclick="toggleCarrinho()" class="text-gray-500 hover:text-red-500 transition text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Área onde os itens adicionados vão aparecer (preenchida via JavaScript) -->
+        <!-- overflow-y-auto permite rolar se houver muitos itens -->
+        <div id="itens-carrinho" class="p-5 flex-grow overflow-y-auto no-scrollbar space-y-4">
+            <!-- Mensagem padrão quando está vazio -->
+            <p class="text-center text-gray-500 mt-10" id="mensagem-vazio">Seu carrinho está vazio.</p>
+        </div>
+
+        <!-- Rodapé do carrinho com Total e botão de finalizar -->
+        <div class="p-5 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold text-gray-600">Total:</span>
+                <span id="valor-total" class="text-2xl font-bold text-blue-600">R$ 0,00</span>
+            </div>
+            <!-- Botão de finalizar compra (neste caso, mostra uma mensagem e limpa o carrinho) -->
+            <button onclick="finalizarCompra()" class="w-full bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition shadow-md">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <!-- Fundo escuro (Overlay) que aparece atrás do carrinho lateral aberto -->
+    <div id="overlay" onclick="toggleCarrinho()" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity"></div>
+
+    <!-- RODAPÉ (Footer) -->
+    <footer id="sobre" class="bg-gray-800 text-white py-10 mt-10">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-store"></i> TechStore
+                </h3>
+                <p class="text-gray-400 text-sm">Projeto escolar desenvolvido para demonstrar a criação de uma interface de e-commerce completa usando HTML, CSS e JavaScript.</p>
+            </div>
+            <div id="contato">
+                <h3 class="text-xl font-bold mb-4">Contato</h3>
+                <p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-envelope mr-2"></i> contato@techstore.edu.br</p>
+                <p class="text-gray-400 text-sm"><i class="fa-solid fa-phone mr-2"></i> (11) 99999-9999</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Redes Sociais</h3>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-500 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-400 transition"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-pink-500 transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-sm mt-8 border-t border-gray-700 pt-4">
+            &copy; 2026 TechStore - Trabalho Escolar | Coronel Sapucaia, MS.
+        </div>
+    </footer>
+
+
+    <!-- CÓDIGO JAVASCRIPT -->
+    <!-- Aqui fica a "inteligência" da página: adicionar itens, calcular totais, abrir menu -->
+    <script>
+        // Array (lista) que vai guardar os produtos que o usuário colocar no carrinho
+        let carrinho = [];
+
+        // Função para abrir e fechar a barra lateral do carrinho
+        function toggleCarrinho() {
+            const painelCarrinho = document.getElementById('carrinho-lateral');
+            const overlay = document.getElementById('overlay');
+            
+            // Verifica se o carrinho está escondido fora da tela
+            if (painelCarrinho.classList.contains('translate-x-full')) {
+                // Abre o carrinho (traz para a tela)
+                painelCarrinho.classList.remove('translate-x-full');
+                // Mostra o fundo escuro
+                overlay.classList.remove('hidden');
+            } else {
+                // Fecha o carrinho (joga fora da tela)
+                painelCarrinho.classList.add('translate-x-full');
+                // Esconde o fundo escuro
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Função chamada quando o usuário clica em "Adicionar" num produto
+        function adicionarAoCarrinho(nomeProduto, precoProduto) {
+            // Verifica se o produto já existe no carrinho
+            const produtoExistente = carrinho.find(item => item.nome === nomeProduto);
+
+            if (produtoExistente) {
+                // Se já existe, só aumenta a quantidade
+                produtoExistente.quantidade += 1;
+            } else {
+                // Se não existe, cria um novo item e adiciona na lista (carrinho)
+                carrinho.push({
+                    nome: nomeProduto,
+                    preco: precoProduto,
+                    quantidade: 1
+                });
+            }
+
+            // Atualiza o que aparece na tela do carrinho
+            atualizarInterfaceCarrinho();
+            
+            // Opcional: Feedback visual ao adicionar (uma animação rápida no botão do carrinho)
+            const cartIcon = document.getElementById('cart-count');
+            cartIcon.classList.add('scale-150'); // Aumenta o tamanho
+            setTimeout(() => cartIcon.classList.remove('scale-150'), 200); // Volta ao normal depois de 200ms
+        }
+
+        // Função para remover um produto do carrinho
+        function removerDoCarrinho(index) {
+            // Remove 1 item da lista na posição 'index'
+            carrinho.splice(index, 1);
+            // Atualiza a tela
+            atualizarInterfaceCarrinho();
+        }
+
+        // Função responsável por desenhar os itens do carrinho no painel lateral
+        function atualizarInterfaceCarrinho() {
+            const containerItens = document.getElementById('itens-carrinho');
+            const msgVazio = document.getElementById('mensagem-vazio');
+            const elementoTotal = document.getElementById('valor-total');
+            const contadorCarrinho = document.getElementById('cart-count');
+
+            // Limpa o container antes de desenhar novamente
+            containerItens.innerHTML = '';
+            
+            let valorTotal = 0;
+            let quantidadeTotalDeItens = 0;
+
+            // Se o carrinho estiver vazio, mostra a mensagem e zera contadores
+            if (carrinho.length === 0) {
+                containerItens.appendChild(msgVazio);
+                msgVazio.style.display = 'block';
+                contadorCarrinho.innerText = '0';
+                elementoTotal.innerText = 'R$ 0,00';
+                return; // Para a função aqui
+            }
+
+            // Esconde a mensagem de carrinho vazio
+            if(msgVazio) msgVazio.style.display = 'none';
+
+            // Passa por cada item da lista (carrinho) para criar o HTML dele
+            carrinho.forEach((item, index) => {
+                valorTotal += item.preco * item.quantidade;
+                quantidadeTotalDeItens += item.quantidade;
+
+                // Formata o preço para o padrão brasileiro (R$ 0,00)
+                const precoFormatado = item.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                
+                // Cria uma "caixinha" (div) para o item
+                const divItem = document.createElement('div');
+                divItem.className = 'flex justify-between items-center bg-white p-3 rounded-lg shadow-sm border border-gray-100';
+                
+                // Define o HTML de dentro dessa caixinha
+                divItem.innerHTML = `
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-gray-800 text-sm">${item.nome}</h4>
+                        <div class="text-blue-600 font-bold text-sm mt-1">${precoFormatado} <span class="text-gray-500 font-normal text-xs ml-1">x ${item.quantidade}</span></div>
+                    </div>
+                    <button onclick="removerDoCarrinho(${index})" class="text-red-400 hover:text-red-600 p-2 transition" title="Remover item">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                
+                // Adiciona essa caixinha no painel lateral
+                containerItens.appendChild(divItem);
+            });
+
+            // Atualiza o valor total no rodapé do carrinho
+            elementoTotal.innerText = valorTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            
+            // Atualiza a bolinha vermelha no ícone do cabeçalho
+            contadorCarrinho.innerText = quantidadeTotalDeItens;
+        }
+
+        // Função de simulação para quando o usuário clicar em "Finalizar Compra"
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                // Aqui usamos o alert, mas apenas porque é um projeto escolar simples.
+                // Em sistemas reais usaríamos modais bonitos.
+                alert("Seu carrinho está vazio! Adicione produtos antes de finalizar.");
+                return;
+            }
+            
+            // Simula o sucesso da compra
+            alert("Parabéns! Sua compra foi finalizada com sucesso. (Simulação de projeto escolar)");
+            
+            // Esvazia o carrinho e atualiza a interface
+            carrinho = [];
+            atualizarInterfaceCarrinho();
+            toggleCarrinho(); // Fecha o painel
+        }
+
+    </script>
+</body>
+</html>
